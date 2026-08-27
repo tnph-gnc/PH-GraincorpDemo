@@ -1,8 +1,12 @@
+"""Category model and serialization helpers."""
+
 from . import db
 from .base import BaseModel
 from sqlalchemy.orm import validates, relationship
 
 class Category(BaseModel):
+    """Game category entity."""
+
     __tablename__ = 'categories'
     
     id = db.Column(db.Integer, primary_key=True)
@@ -14,16 +18,19 @@ class Category(BaseModel):
     
     @validates('name')
     def validate_name(self, key, name):
+        """Validate category names before persistence."""
         return self.validate_string_length('Category name', name, min_length=2)
         
     @validates('description')
     def validate_description(self, key, description):
+        """Validate category descriptions when present."""
         return self.validate_string_length('Description', description, min_length=10, allow_none=True)
     
     def __repr__(self):
         return f'<Category {self.name}>'
         
     def to_dict(self):
+        """Serialize the category for API responses."""
         return {
             'id': self.id,
             'name': self.name,

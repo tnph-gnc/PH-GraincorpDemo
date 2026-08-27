@@ -1,11 +1,15 @@
-# filepath: server/models/base.py
+"""Shared SQLAlchemy base model helpers."""
+
 from . import db
 
 class BaseModel(db.Model):
+    """Abstract model containing reusable validation utilities."""
+
     __abstract__ = True
     
     @staticmethod
     def validate_string_length(field_name, value, min_length=2, allow_none=False):
+        """Validate text fields for type and minimum non-whitespace length."""
         if value is None:
             if allow_none:
                 return value
