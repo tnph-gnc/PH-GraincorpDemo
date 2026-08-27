@@ -1,3 +1,5 @@
+"""Flask application entrypoint for the Tailspin Toys API server."""
+
 import os
 from flask import Flask
 from models import init_db

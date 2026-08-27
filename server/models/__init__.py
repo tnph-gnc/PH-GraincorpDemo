@@ -1,3 +1,5 @@
+"""SQLAlchemy database setup and model exports."""
+
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
