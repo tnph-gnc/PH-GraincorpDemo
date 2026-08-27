@@ -86,9 +86,9 @@ def create_game() -> tuple[Response, int]:
         db.session.add(game)
         db.session.commit()
         return jsonify(game.to_dict()), 201
-    except ValueError as error:
+    except ValueError:
         db.session.rollback()
-        return jsonify({"error": str(error)}), 400
+        return jsonify({"error": "Invalid game data"}), 400
     except SQLAlchemyError:
         db.session.rollback()
         return jsonify({"error": "Unable to create game"}), 500
@@ -113,9 +113,9 @@ def update_game(id: int) -> tuple[Response, int] | Response:
 
         db.session.commit()
         return jsonify(game.to_dict())
-    except ValueError as error:
+    except ValueError:
         db.session.rollback()
-        return jsonify({"error": str(error)}), 400
+        return jsonify({"error": "Invalid game data"}), 400
     except SQLAlchemyError:
         db.session.rollback()
         return jsonify({"error": "Unable to update game"}), 500
